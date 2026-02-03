@@ -6,6 +6,15 @@
     <title>Scyllix - Stay Safe</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
+      // Polyfill process to prevent "ReferenceError: process is not defined" in browser
+      window.process = {
+        env: {
+          // This ensures the code doesn't crash on load. 
+          // The actual API key should be replaced by your build tool or environment.
+          API_KEY: '' 
+        }
+      };
+
       tailwind.config = {
         darkMode: 'class',
         theme: {
@@ -80,5 +89,7 @@
 </head>
   <body>
     <div id="root"></div>
+    <!-- Added entry point script -->
+    <script type="module" src="./index.tsx"></script>
   </body>
 </html>
